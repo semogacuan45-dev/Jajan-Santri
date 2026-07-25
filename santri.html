@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Santri</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(localStorage.getItem("login")!="true"){ window.location="index.html"; }
+</script>
+
+<div class="header">
+<p class="eyebrow">Uang Jajan Santri</p>
+<h1>👨‍🎓 Data Santri</h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>➕ Tambah Santri</h3>
+
+<label>Nama Santri</label>
+<input id="namaSantri" placeholder="Nama santri">
+
+<div class="row-2">
+  <div>
+    <label>Kelas</label>
+    <input id="kelasSantri" placeholder="Contoh: 8A">
+  </div>
+  <div>
+    <label>Kamar</label>
+    <input id="kamarSantri" placeholder="Contoh: Al-Falah">
+  </div>
+</div>
+
+<label>No HP Wali</label>
+<input id="hpWali" placeholder="Contoh: 081234567890">
+
+<label>Foto (opsional)</label>
+<input type="file" id="fotoSantri" accept="image/*">
+
+<button class="btn" onclick="tambahSantri()">➕ Simpan Santri</button>
+</div>
+
+<div class="card">
+<h3>📥 Impor Massal dari CSV</h3>
+<p class="hint">Format kolom: <b>nama,kelas,kamar,wali</b> — satu santri per baris.</p>
+<input type="file" id="fileCSVSantri" accept=".csv,text/csv">
+<button class="btn secondary" onclick="impanSantriCSV()">📥 Impor Data</button>
+</div>
+
+<div class="section-title">Daftar Santri (<span id="jumlahSantri">0</span>)</div>
+
+<div class="card">
+<label>🔍 Cari Nama</label>
+<input id="cariNama" placeholder="Ketik nama santri..." onkeyup="cariSantri()">
+
+<label>🏫 Filter Kelas</label>
+<select id="filterKelas" onchange="cariSantri()">
+<option value="">Semua Kelas</option>
+</select>
+</div>
+
+<div id="daftarSantri"></div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span class="ic">🏠</span>Beranda</a>
+<a href="santri.html"><span class="ic">👨‍🎓</span>Santri</a>
+<a href="transaksi.html"><span class="ic">💰</span>Transaksi</a>
+<a href="laporan.html"><span class="ic">📊</span>Laporan</a>
+<a href="menu.html"><span class="ic">⚙️</span>Menu</a>
+</div>
+
+<script src="common.js"></script>
+<script src="santri.js"></script>
+</body>
+</html>

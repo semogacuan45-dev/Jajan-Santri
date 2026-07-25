@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaksi Santri</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(localStorage.getItem("login")!="true"){ window.location="index.html"; }
+</script>
+
+<div class="header">
+<p class="eyebrow" data-nama-pondok>Pondok Pesantren</p>
+<h1>💰 Transaksi Santri</h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>➕ Tambah Transaksi</h3>
+
+<label>Nama Santri</label>
+<select id="santri"></select>
+
+<div class="row-2">
+  <div>
+    <label>Jenis Transaksi</label>
+    <select id="jenis">
+      <option value="setoran">💚 Setoran</option>
+      <option value="penarikan">🔴 Penarikan</option>
+    </select>
+  </div>
+  <div>
+    <label>Kategori</label>
+    <select id="kategori">
+      <option>Uang Jajan</option>
+      <option>SPP / Syahriah</option>
+      <option>Tabungan Wajib</option>
+      <option>Kesehatan</option>
+      <option>Lainnya</option>
+    </select>
+  </div>
+</div>
+
+<label>Nominal</label>
+<input type="text" id="nominal" placeholder="Contoh: 10.000">
+
+<label>Keterangan</label>
+<input type="text" id="keterangan" placeholder="Contoh: Uang mingguan">
+
+<button class="btn" onclick="simpanTransaksi()">💾 Simpan Transaksi</button>
+</div>
+
+<div class="section-title">Riwayat Transaksi</div>
+
+<div class="card">
+<div class="chip-row">
+  <button class="chip active" data-jenis="semua" onclick="filterTransaksi('semua')">📋 Semua</button>
+  <button class="chip" data-jenis="setoran" onclick="filterTransaksi('setoran')">💚 Setoran</button>
+  <button class="chip" data-jenis="penarikan" onclick="filterTransaksi('penarikan')">🔴 Penarikan</button>
+</div>
+
+<label>🔍 Cari Nama</label>
+<input type="text" id="cariTransaksi" placeholder="Ketik nama santri..." oninput="cariTransaksi()">
+
+<div class="row-2">
+  <div>
+    <label>Dari Tanggal</label>
+    <input type="date" id="dariTanggal" onchange="tampilRiwayat()">
+  </div>
+  <div>
+    <label>Sampai Tanggal</label>
+    <input type="date" id="sampaiTanggal" onchange="tampilRiwayat()">
+  </div>
+</div>
+</div>
+
+<div id="riwayat"></div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span class="ic">🏠</span>Beranda</a>
+<a href="santri.html"><span class="ic">👨‍🎓</span>Santri</a>
+<a href="transaksi.html"><span class="ic">💰</span>Transaksi</a>
+<a href="laporan.html"><span class="ic">📊</span>Laporan</a>
+<a href="menu.html"><span class="ic">⚙️</span>Menu</a>
+</div>
+
+<script src="common.js"></script>
+<script src="transaksi.js"></script>
+</body>
+</html>

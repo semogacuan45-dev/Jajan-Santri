@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Transaksi</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(localStorage.getItem("login")!="true"){ window.location="index.html"; }
+</script>
+
+<div class="header">
+<p class="eyebrow" data-nama-pondok>Pondok Pesantren</p>
+<h1>📊 Laporan Transaksi</h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>🔎 Filter</h3>
+<div class="row-2">
+  <div>
+    <label>Dari Tanggal</label>
+    <input type="date" id="dariLaporan" onchange="tampilLaporan()">
+  </div>
+  <div>
+    <label>Sampai Tanggal</label>
+    <input type="date" id="sampaiLaporan" onchange="tampilLaporan()">
+  </div>
+</div>
+<div class="row-2">
+  <div>
+    <label>Kelas</label>
+    <select id="filterKelasLaporan" onchange="tampilLaporan()">
+      <option value="">Semua Kelas</option>
+    </select>
+  </div>
+  <div>
+    <label>Kategori</label>
+    <select id="filterKategoriLaporan" onchange="tampilLaporan()">
+      <option value="">Semua Kategori</option>
+      <option>Uang Jajan</option>
+      <option>SPP / Syahriah</option>
+      <option>Tabungan Wajib</option>
+      <option>Kesehatan</option>
+      <option>Lainnya</option>
+    </select>
+  </div>
+</div>
+</div>
+
+<div class="card">
+<h3>📌 Ringkasan</h3>
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Jumlah Transaksi</div>
+    <div class="stat" id="jumlahTransaksi">0</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">💚 Total Setoran</div>
+    <div class="stat" id="laporanSetoran">Rp0</div>
+  </div>
+  <div class="stat-card danger" style="grid-column:1/3">
+    <div class="stat-label">🔴 Total Penarikan</div>
+    <div class="stat" id="laporanPenarikan">Rp0</div>
+  </div>
+</div>
+</div>
+
+<button class="btn gold" onclick="ekspornCSV()">📤 Ekspor ke CSV / Excel</button>
+<button class="btn" id="btnLaporan">📄 Lihat Laporan Cetak</button>
+
+<div class="section-title">Ringkasan per Kelas</div>
+<div id="laporanPerKelas"></div>
+
+<div class="section-title">Detail Transaksi</div>
+<div id="isiLaporan"></div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span class="ic">🏠</span>Beranda</a>
+<a href="santri.html"><span class="ic">👨‍🎓</span>Santri</a>
+<a href="transaksi.html"><span class="ic">💰</span>Transaksi</a>
+<a href="laporan.html"><span class="ic">📊</span>Laporan</a>
+<a href="menu.html"><span class="ic">⚙️</span>Menu</a>
+</div>
+
+<script src="common.js"></script>
+<script src="laporan.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk — Uang Jajan Santri</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+<p class="eyebrow">Buku Tabungan Digital</p>
+<h1>💚 Uang Jajan Santri</h1>
+<p data-nama-pondok>Pondok Pesantren</p>
+</div>
+
+<div class="container">
+
+<div class="card" style="margin-top:10px">
+<h3>🔐 Login Admin</h3>
+
+<label>Username</label>
+<input type="text" id="username" placeholder="Username" autocomplete="username">
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Password" autocomplete="current-password">
+
+<button class="btn" onclick="login()">Masuk</button>
+
+<p class="hint" style="margin-top:14px">
+Login pertama kali? Username <b>admin</b>, password <b>12345</b> — segera ganti lewat menu Pengaturan setelah masuk.
+</p>
+</div>
+
+</div>
+
+<script src="login.js"></script>
+<script src="common.js"></script>
+<script>
+document.getElementById("password").addEventListener("keydown", e=>{
+  if(e.key === "Enter") login();
+});
+</script>
+</body>
+</html>

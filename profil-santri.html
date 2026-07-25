@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Santri</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(localStorage.getItem("login")!="true"){ window.location="index.html"; }
+</script>
+
+<div class="header">
+<p class="eyebrow">Uang Jajan Santri</p>
+<h1>👤 Profil Santri</h1>
+</div>
+
+<div class="container">
+
+<div class="card" style="text-align:center">
+<div class="avatar avatar-lg" id="avatarSantri">?</div>
+<h3 id="namaSantri" style="margin-top:10px">-</h3>
+<p>🏫 Kelas : <span id="kelasSantri">-</span></p>
+<p>🛏️ Kamar : <span id="kamarSantri">-</span></p>
+<p>📱 No HP Wali : <span id="waliSantri">-</span></p>
+<p>💰 Saldo : <b id="saldoSantri">Rp 0</b></p>
+<div class="btn-row">
+  <button class="btn secondary sm" onclick="cetakProfil()">🖨️ Cetak</button>
+  <button class="btn gold sm" onclick="kirimProfilWA()">📲 Kirim ke Wali</button>
+</div>
+</div>
+
+<div class="card">
+<h3>📊 Ringkasan</h3>
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">⬆️ Total Setoran</div>
+    <div class="stat" id="totalMasuk">Rp 0</div>
+  </div>
+  <div class="stat-card danger">
+    <div class="stat-label">⬇️ Total Penarikan</div>
+    <div class="stat" id="totalKeluar">Rp 0</div>
+  </div>
+</div>
+</div>
+
+<div class="section-title">Riwayat Transaksi</div>
+<div id="riwayat">Belum ada transaksi</div>
+
+<button class="btn secondary" onclick="history.back()">⬅️ Kembali</button>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span class="ic">🏠</span>Beranda</a>
+<a href="santri.html"><span class="ic">👨‍🎓</span>Santri</a>
+<a href="transaksi.html"><span class="ic">💰</span>Transaksi</a>
+<a href="laporan.html"><span class="ic">📊</span>Laporan</a>
+<a href="menu.html"><span class="ic">⚙️</span>Menu</a>
+</div>
+
+<script src="common.js"></script>
+<script src="profil-santri.js"></script>
+</body>
+</html>

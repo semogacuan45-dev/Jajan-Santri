@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Tabungan</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(localStorage.getItem("login")!="true"){ window.location="index.html"; }
+</script>
+
+<div class="header">
+<p class="eyebrow" data-nama-pondok>Pondok Pesantren</p>
+<h1>📒 Buku Tabungan Santri</h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>👨‍🎓 Pilih Santri</h3>
+<select id="pilihSantri" onchange="tampilTabungan()"></select>
+</div>
+
+<div id="dataTabungan"></div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span class="ic">🏠</span>Beranda</a>
+<a href="santri.html"><span class="ic">👨‍🎓</span>Santri</a>
+<a href="transaksi.html"><span class="ic">💰</span>Transaksi</a>
+<a href="laporan.html"><span class="ic">📊</span>Laporan</a>
+<a href="menu.html"><span class="ic">⚙️</span>Menu</a>
+</div>
+
+<script src="common.js"></script>
+<script src="tabungan.js"></script>
+</body>
+</html>

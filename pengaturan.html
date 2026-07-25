@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(localStorage.getItem("login")!="true"){ window.location="index.html"; }
+</script>
+
+<div class="header">
+<p class="eyebrow">Uang Jajan Santri</p>
+<h1>⚙️ Pengaturan</h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>🏷️ Identitas Aplikasi</h3>
+<label>Nama Pondok Pesantren</label>
+<input id="namaPondok" placeholder="Nama pondok pesantren">
+
+<label>Sub Judul</label>
+<input id="subJudul" placeholder="Contoh: Uang Jajan Santri">
+
+<button class="btn secondary" onclick="simpanBranding()">💾 Simpan Identitas</button>
+</div>
+
+<div class="card">
+<h3>🔔 Ambang Batas</h3>
+<label>Saldo Minimum (peringatan saldo rendah)</label>
+<input id="saldoMinimum" inputmode="numeric" placeholder="Contoh: 10000">
+
+<label>Nominal Perlu Konfirmasi Ulang</label>
+<input id="nominalKonfirmasi" inputmode="numeric" placeholder="Contoh: 200000">
+
+<button class="btn secondary" onclick="simpanBranding()">💾 Simpan Ambang Batas</button>
+</div>
+
+<div class="card">
+<h3>🌙 Tampilan</h3>
+<div class="switch-row">
+  <span>Mode Gelap</span>
+  <label class="switch">
+    <input type="checkbox" id="toggleDarkMode" onchange="ubahDarkMode(this)">
+    <span class="slider"></span>
+  </label>
+</div>
+</div>
+
+<div class="card">
+<h3>🔑 Ganti Password</h3>
+<label>Password Lama</label>
+<input type="password" id="lama">
+<label>Password Baru</label>
+<input type="password" id="baru">
+<button class="btn secondary" onclick="gantiPassword()">💾 Simpan Password</button>
+</div>
+
+<div class="card">
+<h3>💾 Backup</h3>
+<p class="hint" id="infoBackupTerakhir">Belum pernah backup.</p>
+<button class="btn secondary" onclick="window.location='backup.html'">Buka Halaman Backup</button>
+</div>
+
+<div class="section-title">Riwayat Aktivitas</div>
+<div id="riwayatAktivitas"></div>
+
+<div class="card">
+<h3>⚠️ Zona Berbahaya</h3>
+<p class="hint">Hapus seluruh data santri dan transaksi dari HP ini. Tidak dapat dibatalkan — backup dulu sebelum melakukan ini.</p>
+<button class="btn danger" onclick="resetSemuaData()">🗑️ Hapus Semua Data</button>
+</div>
+
+<div class="card">
+<h3>🚪 Keluar</h3>
+<button class="btn danger" onclick="logout()">Keluar Aplikasi</button>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span class="ic">🏠</span>Beranda</a>
+<a href="santri.html"><span class="ic">👨‍🎓</span>Santri</a>
+<a href="transaksi.html"><span class="ic">💰</span>Transaksi</a>
+<a href="laporan.html"><span class="ic">📊</span>Laporan</a>
+<a href="menu.html"><span class="ic">⚙️</span>Menu</a>
+</div>
+
+<script src="common.js"></script>
+<script src="pengaturan.js"></script>
+</body>
+</html>

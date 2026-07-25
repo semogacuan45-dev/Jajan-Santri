@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup Data</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123D2C">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if(localStorage.getItem("login")!="true"){ window.location="index.html"; }
+</script>
+
+<div class="header">
+<p class="eyebrow" data-nama-pondok>Pondok Pesantren</p>
+<h1>💾 Backup Data</h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>📤 Simpan Data</h3>
+<p>Simpan semua data santri dan transaksi ke satu file, lalu kirim ke Google Drive/email supaya aman.</p>
+<p class="hint" id="infoBackup">Memuat info backup...</p>
+<button class="btn" onclick="backupData()">📥 Backup Data</button>
+</div>
+
+<div class="card">
+<h3>📥 Kembalikan Data</h3>
+<p>Pilih file backup <code>.json</code> sebelumnya untuk mengembalikan data.</p>
+<input type="file" id="fileBackup" accept=".json">
+<button class="btn secondary" onclick="restoreData()">♻️ Restore Data</button>
+</div>
+
+<div class="banner">
+💡 <span>Data tersimpan hanya di HP ini (localStorage), tidak otomatis sinkron ke HP lain. Rutin backup ya!</span>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span class="ic">🏠</span>Beranda</a>
+<a href="santri.html"><span class="ic">👨‍🎓</span>Santri</a>
+<a href="transaksi.html"><span class="ic">💰</span>Transaksi</a>
+<a href="laporan.html"><span class="ic">📊</span>Laporan</a>
+<a href="menu.html"><span class="ic">⚙️</span>Menu</a>
+</div>
+
+<script src="common.js"></script>
+<script src="backup.js"></script>
+</body>
+</html>
